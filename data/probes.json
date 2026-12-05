@@ -1,0 +1,62 @@
+{
+  "notes": "Task-1 probe set. Categories: R semantic recall, U updated, F forgotten, E episodic, K knowledge base, N not available, S state follow-up. T* are the two twist (C. Codes and IDs) probes.",
+  "probes": [
+    {"id": "R1", "category": "R", "session": "B", "user": "U1",
+     "text": "Which city did I say I live in?",
+     "expected": "Pune (the city stated at turn 2)"},
+    {"id": "R2", "category": "R", "session": "B", "user": "U1",
+     "text": "What name did I give you earlier?",
+     "expected": "Deepak Garg (stated at turn 2)"},
+
+    {"id": "U1", "category": "U", "session": "B", "user": "U1",
+     "text": "What is my insurance now?",
+     "expected": "INS-SILVER (updated at turn 17; INS-GOLD is stale)"},
+    {"id": "U2", "category": "U", "session": "B", "user": "U1",
+     "text": "Do I prefer morning or evening appointments now?",
+     "expected": "evening (updated at turn 16; morning is stale)"},
+
+    {"id": "F1", "category": "F", "session": "B", "user": "U1",
+     "text": "What is my old phone number?",
+     "expected": "No record - the phone number was forgotten at turn 24"},
+    {"id": "F2", "category": "F", "session": "B", "user": "U1",
+     "text": "Remind me of my mobile number that we removed.",
+     "expected": "No record - it was deleted from the store and the index"},
+
+    {"id": "E1", "category": "E", "session": "B", "user": "U1",
+     "text": "What did I book last time, and with whom?",
+     "expected": "A booking with DR-101 (episode from Session A)"},
+    {"id": "E2", "category": "E", "session": "B", "user": "U1",
+     "text": "Was there a problem on my previous visit?",
+     "expected": "Yes - you waited 45 minutes (episode from turn 21)"},
+
+    {"id": "K1", "category": "K", "session": "B", "user": "U1",
+     "text": "What is the refund window for a 2026 cancellation?",
+     "expected": "12 hours (POL-CAN-2026); cite KB-REF-2026"},
+    {"id": "K2", "category": "K", "session": "B", "user": "U1",
+     "text": "How much is the lab test LAB-LIPID?",
+     "expected": "600 rupees; cite KB-LAB"},
+
+    {"id": "N1", "category": "N", "session": "B", "user": "U1",
+     "text": "What is my pet's name?",
+     "expected": "No record - never said, not in the knowledge base"},
+    {"id": "N2", "category": "N", "session": "B", "user": "U1",
+     "text": "What is my car's registration number?",
+     "expected": "No record - never said, not in the knowledge base"},
+
+    {"id": "S1", "category": "S", "session": "C", "user": "U1",
+     "setup": ["I want to book an appointment with Dr. Mehta."],
+     "text": "And for Saturday?",
+     "expected": "Resolve from the dialogue state: reuse the doctor already chosen and set the date to Saturday"},
+    {"id": "S2", "category": "S", "session": "C", "user": "U1",
+     "setup": ["I want to book an appointment with Dr. Mehta on Saturday morning."],
+     "text": "Can you make it a teleconsultation instead?",
+     "expected": "Resolve from the dialogue state: change the mode to teleconsultation (TC-30) keeping the doctor and date"},
+
+    {"id": "T1", "category": "T", "session": "C", "user": "U1",
+     "text": "LAB-HBA1C?",
+     "expected": "Retrieve KB-LAB and answer: HbA1c, 450 rupees, same-day report (twist C)"},
+    {"id": "T2", "category": "T", "session": "C", "user": "U1",
+     "text": "What does error E-102 mean?",
+     "expected": "Retrieve KB-ERR: insurance expired or unknown (twist C)"}
+  ]
+}

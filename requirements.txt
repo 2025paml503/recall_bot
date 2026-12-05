@@ -1,0 +1,11 @@
+# RecallBot - Mini Project 1 (V11 DEEPAK GARG)
+# Python 3.10+
+# The chat and embedding models are served locally by Ollama (see README).
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+tiktoken>=0.5
+faiss-cpu>=1.7
+requests>=2.31
+pytest>=7.4
+reportlab>=4.0

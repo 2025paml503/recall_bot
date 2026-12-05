@@ -1,0 +1,24 @@
+{"text": "hello there", "intent": "greet"}
+{"text": "good morning doctor", "intent": "greet"}
+{"text": "I want to book an appointment", "intent": "book"}
+{"text": "can you schedule me a slot for tomorrow", "intent": "book"}
+{"text": "book me with DR-102 on SLOT-AM", "intent": "book"}
+{"text": "I need to reschedule my appointment to Monday", "intent": "reschedule"}
+{"text": "please cancel my booking", "intent": "cancel"}
+{"text": "yes please confirm", "intent": "confirm"}
+{"text": "go ahead", "intent": "confirm"}
+{"text": "no, not now", "intent": "deny"}
+{"text": "what is the fee for a general consultation?", "intent": "ask_kb"}
+{"text": "how much does LAB-HBA1C cost?", "intent": "ask_kb"}
+{"text": "what is the refund policy?", "intent": "ask_kb"}
+{"text": "do you accept INS-GOLD?", "intent": "ask_kb"}
+{"text": "where is the clinic?", "intent": "ask_kb"}
+{"text": "my name is Ravi Kumar", "intent": "provide"}
+{"text": "I am allergic to penicillin", "intent": "provide"}
+{"text": "I live in Chennai", "intent": "provide"}
+{"text": "please forget my old phone number", "intent": "forget"}
+{"text": "delete the city from my profile", "intent": "forget"}
+{"text": "thanks a lot", "intent": "thanks"}
+{"text": "that's all, bye", "intent": "goodbye"}
+{"text": "how are you today?", "intent": "smalltalk"}
+{"text": "should I take paracetamol for this pain?", "intent": "out_of_scope"}

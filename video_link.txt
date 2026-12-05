@@ -1,0 +1,16 @@
+https://drive.google.com/file/d/REPLACE_WITH_YOUR_VIDEO_ID/view?usp=sharing
+
+# Record a screen capture (with your own voice) of at most 5 minutes showing:
+#   1. Session A with a confirmed booking (turn 10-12: clarify -> slots -> confirm -> APT-nnnn)
+#   2. A process restart (close the process; memory must persist on disk)
+#   3. Session B recalling a semantic fact ("Which city did I say I live in?") and an episode ("What did I book last time?")
+#   4. A forget request honoured after the restart ("Please forget my old phone number." -> "What was my old phone number?")
+#   5. One knowledge-base answer with its cited chunk (e.g. the 2026 refund window with [KB-REF-2026#n])
+#   6. One failure case (see results/error_analysis.txt)
+#   7. A walkthrough of the RRF function (src/rrf.py) or the episodic scoring function (src/episodic_memory.py)
+#
+# Commands to run on camera (from the project root):
+#     python -m pytest tests/ -q
+#     python scripts/run_session.py --config hybrid_mem --history trim --session A
+#     python scripts/run_session.py --config hybrid_mem --history trim --session B
+# Make the link viewable by anyone with the link.

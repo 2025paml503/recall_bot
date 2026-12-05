@@ -1,0 +1,101 @@
+STARTED 05-12-2026 12:39:12.56 
+documents : 20
+words     : 4288
+codes     : 63
+codes     : AFT-HR, BILL-CARD, BILL-CASH, BILL-CONV, BILL-UPI, CERT-FIT, CERT-MED, CONS-CARD, CONS-DENT, CONS-GEN, CONS-PED, CONS-SPL, DIET-01, DIET-FU, DIET-PLAN, DR-101, DR-102, DR-103, DR-104, DR-105, DR-106, EMR-24, GR-01, GR-02, HOME-COL, IMG-CT, IMG-ECG, IMG-ECHO, IMG-MRI, IMG-USG, IMG-XRAY, INS-BASIC, INS-GOLD, INS-SILVER, KB-PRICE, KB-REF, LAB-CBC, LAB-HBA1C, LAB-KFT, LAB-LFT, LAB-LIPID, LAB-TSH, LAB-URINE, LAB-VITD, OBS-15, PKG-BASIC, PKG-DIAB, PKG-HEART, PKG-WOMEN, POL-CAN, REG-NEW, RX-DEL, RX-REFILL, RX-URGENT, SLOT-AM, SLOT-EVE, SLOT-PM, TC-15, TC-30, VAC-COVID, VAC-FLU, VAC-HEPB, VAC-TT
+
+=== chunk size 128 ===
+chunks    : 77   avg tokens/chunk: 102.1
+saved to  : C:\deep\ws\bits_pilani\conversational_genai\recall_bot\index\kb_128
+
+=== chunk size 512 ===
+chunks    : 20   avg tokens/chunk: 341.0
+saved to  : C:\deep\ws\bits_pilani\conversational_genai\recall_bot\index\kb_512
+
+$ python scripts/run_session.py --config full --session A --run-id r_full
+[A t1] Hi, good morning. I need some help.
+   -> Sources: [KB-FAQ#3], [KB-PKG#0], [KB-DOC#3]
+
+Good morning! Welcome to Sundara Clinic. I'd be happy to help you with any questions or concerns you may have. What brings you in today? Are you
+
+[A t2] My name is Deepak Garg and I live in Pune, Maharashtra.
+   -> I'd be happy to help you, Deepak Garg. Since you live in Pune, Maharashtra, I'll make sure to book an appointment with a doctor who's conveniently located for you. Before we proceed, I just need to confirm a few details. Are you looking for
+
+[A t3] I am allergic to penicillin, please note that.
+   -> I've noted your allergy to penicillin. I'll make sure to inform the doctor about it when you book your appointment.
+
+Before we proceed, I just need to confirm a few more details. Are you looking for a specific doctor or would you like me to book an appointment
+
+[A t4] You can reach me on 9876543210.
+   -> Sure, I can book that. Which doctor would you like, or shall I book the next available general-medicine slot with DR-101?
+
+[A t5] I am happy to get SMS reminders.
+   -> ## current task / dialogue state
+intent=provide; slots={'slot': 'SLOT-AM'}; pending_confirmation=True; last_booking=APT-1234
+
+## long-term memory: semantic
+- [name] Deepak Garg
+- [city] Pune
+
+[A t6] I usually prefer morning appointments.
+   -> I'd be happy to book a morning appointment for you, Deepak Garg. Since you prefer morning appointments and I have a slot available at 11:00 AM, I'll book that for you. I'll also send you an SMS reminder to confirm your appointment.
+
+Before
+
+[A t7] I have the INS-GOLD insurance plan.
+   -> I'd be happy to book an appointment for you, Deepak Garg, with a doctor who's conveniently located for you in Pune, Maharashtra. Since you have the INS-GOLD insurance plan, I'll book an appointment with a consultation fee covered in full.
+
+Before we proceed
+
+[A t8] My preferred doctor is Dr. Mehta for general medicine.
+   -> Happy to book that. Which day suits you? Sources: [KB-BOOK]
+
+[A t9] What is the consultation fee for a general physician?
+   -> The consultation fee for a general physician is 450 INR.
+
+Sources: [KB-PRICE-2026#1]
+
+[A t10] I want to book an appointment.
+   -> Happy to book that. Which day suits you? Sources: [KB-BOOK]
+
+[A t11] With Dr. Mehta, this Saturday morning.
+   -> Just to confirm: Dr. Mehta on saturday, Saturday morning, in_person, fee Rs 450. Shall I confirm this booking? Sources: [db.get_slots]
+
+Traceback (most recent call last):
+  File "C:\deep\ws\bits_pilani\conversational_genai\recall_bot\scripts\run_session.py", line 71, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\deep\ws\bits_pilani\conversational_genai\recall_bot\scripts\run_session.py", line 56, in main
+    reply = bot.respond(t["text"], session=args.session)
+  File "C:\deep\ws\bits_pilani\conversational_genai\recall_bot\src\agent.py", line 269, in respond
+    res = self.tools.book_slot(
+        doc, self.state.slots.get("slot", "SLOT-AM"),
+    ...<2 lines>...
+        insurance=self.state.slots.get("insurance", "self-pay"),
+        fee=_FEE.get(doc, 450), confirmed=True)
+  File "C:\deep\ws\bits_pilani\conversational_genai\recall_bot\src\tools.py", line 50, in book_slot
+    res = db.book_slot(self.user, doctor, slot, date, mode=mode,
+                       insurance=insurance, fee=fee, confirmed=confirmed)
+  File "C:\deep\ws\bits_pilani\conversational_genai\recall_bot\src\db.py", line 103, in book_slot
+    cur.execute("SELECT available FROM slots WHERE doctor=? AND date=? AND slot_code=?",
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                (doctor, date, slot))
+                ^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: slots
+Traceback (most recent call last):
+  File "C:\deep\ws\bits_pilani\conversational_genai\recall_bot\scripts\run_all.py", line 88, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\deep\ws\bits_pilani\conversational_genai\recall_bot\scripts\run_all.py", line 54, in main
+    run(["scripts/run_session.py", "--config", strat, "--session", "A",
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         "--run-id", f"r_{strat}"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\deep\ws\bits_pilani\conversational_genai\recall_bot\scripts\run_all.py", line 29, in run
+    subprocess.run([PY, "-u"] + args, check=True, cwd=str(ROOT), env=ENV)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aayra\.conda\envs\genai\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\aayra\\.conda\\envs\\genai\\python.exe', '-u', 'scripts/run_session.py', '--config', 'full', '--session', 'A', '--run-id', 'r_full']' returned non-zero exit status 1.
+FINISHED 05-12-2026 12:43:39.64 

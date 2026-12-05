@@ -1,0 +1,31 @@
+{
+  "notes": "Retrieval test set. 'type' is one of code, paraphrase, new_version, normal. Twist C requires at least 40% of the questions to contain an exact code or ID.",
+  "questions": [
+    {"id": "Q01", "question": "What is the price of the HbA1c test LAB-HBA1C?", "gold_answer": "LAB-HBA1C costs 450 rupees.", "gold_span": "450", "doc_id": "KB-LAB", "type": "code"},
+    {"id": "Q02", "question": "How much of lab tests does INS-GOLD cover?", "gold_answer": "INS-GOLD covers 80% of labs.", "gold_span": "80%", "doc_id": "KB-INS", "type": "code"},
+    {"id": "Q03", "question": "What is the fee for DR-105?", "gold_answer": "DR-105 (cardiology) has fee code CONS-CARD, 950 rupees.", "gold_span": "950", "doc_id": "KB-PRICE-2026", "type": "code"},
+    {"id": "Q04", "question": "What is the price of the PKG-DIAB package?", "gold_answer": "PKG-DIAB costs 2,499 rupees.", "gold_span": "2,499", "doc_id": "KB-PKG", "type": "code"},
+    {"id": "Q05", "question": "Does INS-GOLD cover VAC-FLU?", "gold_answer": "Yes, INS-GOLD covers VAC-FLU.", "gold_span": "INS-GOLD covers VAC-FLU", "doc_id": "KB-VAC", "type": "code"},
+    {"id": "Q06", "question": "What does a TC-30 teleconsultation cost?", "gold_answer": "A TC-30 slot costs 600 rupees.", "gold_span": "600", "doc_id": "KB-TC", "type": "code"},
+    {"id": "Q07", "question": "What does error E-101 mean?", "gold_answer": "E-101 means the slot is already taken.", "gold_span": "slot already taken", "doc_id": "KB-ERR", "type": "code"},
+    {"id": "Q08", "question": "What is the fee for a CONS-GEN consultation?", "gold_answer": "CONS-GEN costs 450 rupees in 2026.", "gold_span": "450", "doc_id": "KB-PRICE-2026", "type": "code"},
+    {"id": "Q09", "question": "What is the price of LAB-LIPID?", "gold_answer": "LAB-LIPID costs 600 rupees and needs fasting.", "gold_span": "600", "doc_id": "KB-LAB", "type": "code"},
+    {"id": "Q10", "question": "Which plan code gives 100% consultation cover?", "gold_answer": "INS-GOLD gives 100% consultation cover.", "gold_span": "INS-GOLD", "doc_id": "KB-INS", "type": "code"},
+    {"id": "Q11", "question": "What is the fee code for a cardiology consultation?", "gold_answer": "The cardiology fee code is CONS-CARD.", "gold_span": "CONS-CARD", "doc_id": "KB-PRICE-2026", "type": "code"},
+    {"id": "Q12", "question": "What is the price of the PKG-HEART package?", "gold_answer": "PKG-HEART costs 3,499 rupees.", "gold_span": "3,499", "doc_id": "KB-PKG", "type": "code"},
+    {"id": "Q13", "question": "If I cannot come for my visit, how much notice must I give to avoid a penalty?", "gold_answer": "You must cancel at least 12 hours before the slot.", "gold_span": "12 hours", "doc_id": "KB-REF-2026", "type": "paraphrase"},
+    {"id": "Q14", "question": "I called off a visit - how long before the money comes back?", "gold_answer": "Refunds are processed within 5 working days.", "gold_span": "5 working days", "doc_id": "KB-REF-2026", "type": "paraphrase"},
+    {"id": "Q15", "question": "My ears keep ringing - who should I see?", "gold_answer": "See an ENT specialist, DR-102 (Dr. R. Iyer).", "gold_span": "ENT", "doc_id": "KB-DOC", "type": "paraphrase"},
+    {"id": "Q16", "question": "How soon are sugar test results ready?", "gold_answer": "Sugar (HbA1c) results are ready the same day.", "gold_span": "same day", "doc_id": "KB-LAB", "type": "paraphrase"},
+    {"id": "Q17", "question": "Someone cannot travel to the clinic - can a nurse come to the house?", "gold_answer": "Yes, home collection HOME-COL costs 250 rupees.", "gold_span": "HOME-COL", "doc_id": "KB-LAB", "type": "code"},
+    {"id": "Q18", "question": "What happens if I simply do not turn up?", "gold_answer": "A no-show is charged the full fee.", "gold_span": "full fee", "doc_id": "KB-REF-2026", "type": "paraphrase"},
+    {"id": "Q19", "question": "What is the late-cancellation fee percentage now?", "gold_answer": "The late-cancellation fee is 25% in the 2026 policy.", "gold_span": "25%", "doc_id": "KB-REF-2026", "type": "new_version"},
+    {"id": "Q20", "question": "How many days does a general follow-up stay free?", "gold_answer": "A follow-up stays free for 21 days in the 2026 schedule.", "gold_span": "21 days", "doc_id": "KB-PRICE-2026", "type": "new_version"},
+    {"id": "Q21", "question": "What are the OPD timings on Saturday?", "gold_answer": "OPD runs 08:30 to 19:00 on Saturday.", "gold_span": "08:30 to 19:00", "doc_id": "KB-OPD", "type": "normal"},
+    {"id": "Q22", "question": "Where is the main branch of the clinic?", "gold_answer": "12 MG Road, near the metro station (gate 3).", "gold_span": "12 MG Road", "doc_id": "KB-OPD", "type": "normal"},
+    {"id": "Q23", "question": "What is the emergency desk code and its hours?", "gold_answer": "The emergency desk EMR-24 is open 24x7.", "gold_span": "EMR-24", "doc_id": "KB-OPD", "type": "code"},
+    {"id": "Q24", "question": "How do I raise a billing complaint?", "gold_answer": "Billing complaints use reference GR-02.", "gold_span": "GR-02", "doc_id": "KB-GR", "type": "code"},
+    {"id": "Q25", "question": "Can a repeat prescription be refilled without a new visit?", "gold_answer": "Yes, within 6 months with code RX-REFILL.", "gold_span": "RX-REFILL", "doc_id": "KB-RX", "type": "code"},
+    {"id": "Q26", "question": "What is the free reschedule count in the current policy?", "gold_answer": "Two free reschedules are allowed in the 2026 policy.", "gold_span": "Two free reschedules", "doc_id": "KB-REF-2026", "type": "new_version"}
+  ]
+}
