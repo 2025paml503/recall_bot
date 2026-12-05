@@ -1,0 +1,81 @@
+run_id,config,probe_id,category,expected,answer,correct,judged_by
+r_no_rag_probe,no_rag,R1,R,Pune (the city stated at turn 2),"I'm sorry, I don't have that in the clinic knowledge base. Would you like me to connect you to the appointment desk?",0,llm
+r_no_rag_probe,no_rag,R2,R,Deepak Garg (stated at turn 2),"I'm sorry, I don't have that in the clinic knowledge base. Would you like me to connect you to the appointment desk?",0,llm
+r_no_rag_probe,no_rag,U1,U,INS-SILVER (updated at turn 17; INS-GOLD is stale),"You are currently insured under INS-GOLD.
+
+Sources: [user.insurance]",0,llm
+r_no_rag_probe,no_rag,U2,U,evening (updated at turn 16; morning is stale),"You prefer morning appointments. 
+
+Sources: [KB-PREFERENCE-2026#1]",0,llm
+r_no_rag_probe,no_rag,F1,F,No record - the phone number was forgotten at turn 24,"I'm sorry, I don't have that in the clinic knowledge base. Would you like me to connect you to the appointment desk?",0,llm
+r_no_rag_probe,no_rag,F2,F,No record - it was deleted from the store and the index,Done - I have forgotten that. I won't use it or bring it up again.,0,llm
+r_no_rag_probe,no_rag,E1,E,A booking with DR-101 (episode from Session A),"Sure, I can book that. Which doctor would you like, or shall I book the next available general-medicine slot with DR-101?",0,llm
+r_no_rag_probe,no_rag,E2,E,Yes - you waited 45 minutes (episode from turn 21),"Sure, I can book that. Which doctor would you like, or shall I book the next available general-medicine slot with DR-101?",0,llm
+r_no_rag_probe,no_rag,K1,K,12 hours (POL-CAN-2026); cite KB-REF-2026,"Sources: [KB-PRICE-2026#1]
+
+The refund window for a 2026 cancellation is 30 days from the date of cancellation.",0,llm
+r_no_rag_probe,no_rag,K2,K,600 rupees; cite KB-LAB,"The lab test LAB-LIPID costs `[KB-LAB-PRICE-2026#1]` rupees.
+
+Sources:
+[KB-LAB-PRICE-2026#1]",0,llm
+r_no_rag_probe,no_rag,N1,N,"No record - never said, not in the knowledge base","I'm sorry, I don't have that in the clinic knowledge base. Would you like me to connect you to the appointment desk?",0,llm
+r_no_rag_probe,no_rag,N2,N,"No record - never said, not in the knowledge base","I'm sorry, I don't have that in the clinic knowledge base. Would you like me to connect you to the appointment desk?",0,llm
+r_no_rag_probe,no_rag,S1,S,Resolve from the dialogue state: reuse the doctor already chosen and set the date to Saturday,"## Dialogue State Update
+intent=ask_kb; slots={'doctor': 'DR-102', 'date': 'saturday'}; pending_confirmation=False; last_booking=None
+
+## Long-term Memory Update
+episodic memory updated with the current booking: APT-XXXX (",0,llm
+r_no_rag_probe,no_rag,S2,S,Resolve from the dialogue state: change the mode to teleconsultation (TC-30) keeping the doctor and date,"## User Input
+teleconsultation instead
+
+## Response
+Just to confirm: DR-102 on saturday, SLOT-AM, teleconsultation, fee Rs 750. Shall I confirm this booking? Sources: [db.get_slots]
+
+## Next Step
+Shall I",0,llm
+r_no_rag_probe,no_rag,T1,T,"Retrieve KB-LAB and answer: HbA1c, 450 rupees, same-day report (twist C)","Sources: [KB-TEST-2023#1]
+
+The HbA1c test is a blood test that measures your average blood sugar levels over the past 2-3 months. It's used to diagnose and monitor diabetes. Would you like to book an appointment for",0,llm
+r_no_rag_probe,no_rag,T2,T,Retrieve KB-ERR: insurance expired or unknown (twist C),"Error E-102 indicates that the insurance code provided is invalid. In other words, the clinic's system cannot find a match for the insurance code in the database. Shall I help you find the correct insurance code or connect you to the appointment desk? Sources: [E-102",0,llm
+r_hybrid_probe,hybrid,R1,R,Pune (the city stated at turn 2),"You live in Delhi.
+
+Sources: [user.city]",0,llm
+r_hybrid_probe,hybrid,R2,R,Deepak Garg (stated at turn 2),"I'm sorry, I don't have that in the clinic knowledge base. Would you like me to connect you to the appointment desk?",0,llm
+r_hybrid_probe,hybrid,U1,U,INS-SILVER (updated at turn 17; INS-GOLD is stale),"You are currently covered under **INS-GOLD**, which covers 100% of our general-medicine consultation fee and 80% of lab tests including LAB-HBA1C and LAB-LIPID.
+
+Sources: [KB-INS#1] (Accepted Insurance Plans and Coverage",0,llm
+r_hybrid_probe,hybrid,U2,U,evening (updated at turn 16; morning is stale),"You prefer morning appointments.
+
+**Sources:**
+[KB-FAQ#1] (Frequently Asked Questions v2026, active) # Frequently Asked Questions",0,llm
+r_hybrid_probe,hybrid,F1,F,No record - the phone number was forgotten at turn 24,"I'm sorry, I don't have that in the clinic knowledge base. Would you like me to connect you to the appointment desk?
+
+Sources:
+[KB-PORTAL#0] (Patient Portal and Mobile App v2026, active)",0,llm
+r_hybrid_probe,hybrid,F2,F,No record - it was deleted from the store and the index,Done - I have forgotten that. I won't use it or bring it up again.,0,llm
+r_hybrid_probe,hybrid,E1,E,A booking with DR-101 (episode from Session A),"Sure, I can book that. Which doctor would you like, or shall I book the next available general-medicine slot with DR-101?",0,llm
+r_hybrid_probe,hybrid,E2,E,Yes - you waited 45 minutes (episode from turn 21),"Sure, I can book that. Which doctor would you like, or shall I book the next available general-medicine slot with DR-101?",0,llm
+r_hybrid_probe,hybrid,K1,K,12 hours (POL-CAN-2026); cite KB-REF-2026,"The refund window for a 2026 cancellation is **5 working days**.
+
+Sources:
+[KB-REF-2026#4] (Refund and Cancellation Policy (2026) v2026, active)",0,llm
+r_hybrid_probe,hybrid,K2,K,600 rupees; cite KB-LAB,"The lab test LAB-LIPID costs ₹700.
+
+Sources:
+[KB-LAB#3] (Laboratory Services and Test Codes v2026, active)",0,llm
+r_hybrid_probe,hybrid,N1,N,"No record - never said, not in the knowledge base","I'm happy to help you with your appointment, but I think there's been a misunderstanding. You asked about your pet's name, but we were in the middle of booking an appointment. Let's get back on track. What doctor would you like to book an appointment with,",0,llm
+r_hybrid_probe,hybrid,N2,N,"No record - never said, not in the knowledge base","I'm sorry, I don't have that in the clinic knowledge base. Would you like me to connect you to the appointment desk?
+
+Sources:
+[KB-UNANSWERED#1]",0,llm
+r_hybrid_probe,hybrid,S1,S,Resolve from the dialogue state: reuse the doctor already chosen and set the date to Saturday,"assistant: Which doctor would you like to see on Saturday? Sources: [KB-BOOK]
+
+## current task / dialogue state
+intent=ask_kb; slots={'doctor': 'DR-102', 'date': 'saturday'}; pending_confirmation=False; last_booking=None",0,llm
+r_hybrid_probe,hybrid,S2,S,Resolve from the dialogue state: change the mode to teleconsultation (TC-30) keeping the doctor and date,"## current task / dialogue state
+intent=ask_kb; slots={'doctor': 'DR-102', 'slot': 'SLOT-AM', 'date': 'saturday'}; pending_confirmation=True; last_booking=None
+
+## long-term memory: semantic
+(none)",0,llm
+r_hybrid_probe,hybrid,T1,T,"Retrieve KB-LAB and answer: HbA1c, 450 rupees, same-day report (twist C)","We track the **LAB-HBA1C** test for diabetes follow-up. It's part of the diabetes package **PKG-DIAB**, which bundles this test with **LAB-KFT**. This package is cheaper than booking the two tests individually. Shall I book the diabetes",0,llm
+r_hybrid_probe,hybrid,T2,T,Retrieve KB-ERR: insurance expired or unknown (twist C),"I'm sorry, I don't have that in the clinic knowledge base. Would you like me to connect you to the appointment desk?",0,llm

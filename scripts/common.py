@@ -41,6 +41,8 @@ def reset_db():
     for f in [config.DB_PATH, config.DB_PATH.with_suffix(".db-journal")]:
         if f.exists():
             f.unlink()
+    from src import db  
+    db.init_db()
 
 
 def snapshot_memory():

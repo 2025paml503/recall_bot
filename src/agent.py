@@ -51,6 +51,7 @@ class RecallBot:
         self.chunk_size = chunk_size
         self.user = user
         self.searcher = searcher  # KBSearcher (None for no_rag)
+        db.init_db()
         self.semantic = SemanticMemory()
         self.episodic = EpisodicMemory()
         self.nlu = NLU()

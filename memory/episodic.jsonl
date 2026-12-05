@@ -1,4 +1,0 @@
-{"user": "U1", "ts": "2026-12-05T12:41:06.876253+05:30", "text": "Patient turn: You can reach me on 9876543210.", "importance": 2, "kind": "episode", "turn": 4, "session": "A"}
-{"user": "U1", "ts": "2026-12-05T12:42:53.338079+05:30", "text": "Patient turn: My preferred doctor is Dr. Mehta for general medicine.", "importance": 8, "kind": "episode", "turn": 8, "session": "A"}
-{"user": "U1", "ts": "2026-12-05T12:43:29.449767+05:30", "text": "Patient turn: I want to book an appointment.", "importance": 8, "kind": "episode", "turn": 10, "session": "A"}
-{"user": "U1", "ts": "2026-12-05T12:43:39.556984+05:30", "text": "Patient turn: With Dr. Mehta, this Saturday morning.", "importance": 2, "kind": "episode", "turn": 11, "session": "A"}

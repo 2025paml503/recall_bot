@@ -1,12 +1,3 @@
 {"user": "U1", "key": "name", "value": "Deepak Garg", "source_turn": 2, "date": "2026-12-05", "status": "active"}
 {"user": "U1", "key": "city", "value": "Pune", "source_turn": 2, "date": "2026-12-05", "status": "active"}
 {"user": "U1", "key": "allergy", "value": "penicillin", "source_turn": 3, "date": "2026-12-05", "status": "active"}
-{"user": "U1", "key": "phone", "value": "9876543210", "source_turn": 4, "date": "2026-12-05", "status": "active"}
-{"user": "U1", "key": "preferred_time", "value": "SMS", "source_turn": 5, "date": "2026-12-05", "status": "superseded"}
-{"user": "U1", "key": "preferred_time", "value": "morning", "source_turn": 6, "date": "2026-12-05", "status": "superseded"}
-{"user": "U1", "key": "insurance", "value": "INS-GOLD", "source_turn": 7, "date": "2026-12-05", "status": "active"}
-{"user": "U1", "key": "doctor", "value": "Dr. Mehta", "source_turn": 8, "date": "2026-12-05", "status": "superseded"}
-{"user": "U1", "key": "preferred_doctor", "value": "general medicine", "source_turn": 8, "date": "2026-12-05", "status": "active"}
-{"user": "U1", "key": "consultation_fee", "value": "500", "source_turn": 9, "date": "2026-12-05", "status": "active"}
-{"user": "U1", "key": "preferred_time", "value": "available", "source_turn": 10, "date": "2026-12-05", "status": "active"}
-{"user": "U1", "key": "doctor", "value": "Dr. Mehta", "source_turn": 11, "date": "2026-12-05", "status": "active"}
