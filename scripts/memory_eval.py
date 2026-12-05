@@ -10,6 +10,13 @@ from __future__ import annotations
 import json
 import sys
 
+import argparse
+from src import logger
+ap = argparse.ArgumentParser()
+ap.add_argument("--tag", default="latest")
+args = ap.parse_args()
+logger.set_run("r_judge_"+ ap.parse_args().tag)
+
 from common import ROOT, kb_index_dir, load_json  # noqa: F401
 
 from src import config

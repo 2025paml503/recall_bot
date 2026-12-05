@@ -12,6 +12,9 @@ import os
 import subprocess
 import sys
 
+import argparse
+import datetime
+
 from common import ROOT, reset_db, reset_memory  # noqa: F401
 
 from src import config
@@ -35,7 +38,7 @@ def run(args, tee=None):
 
 
 def reset_results():
-    for name in ["probe_results.csv", "ablation.csv", "token_totals.csv",
+    for name in ["ablation.csv", "token_totals.csv",
                  "hit_rate.csv"]:
         p = ROOT / "results" / name
         if p.exists():
@@ -43,38 +46,42 @@ def reset_results():
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", default=datetime.datetime.now().strftime("%Y%m%d_%H%M%S"))
+    tag = ap.parse_args().tag
+    print(f"=== RUNNING ALL EXPERIMENTS (tag={tag}) ===")
     reset_results()
-    if config.CALL_LOG.exists():
-        config.CALL_LOG.unlink()
+    # if config.CALL_LOG.exists():
+    #     config.CALL_LOG.unlink()
 
     # ---- Task 2: short-term memory strategies (Session A only) ---------
     for strat in ["full", "trim", "summary"]:
         reset_memory()
         reset_db()
         run(["scripts/run_session.py", "--config", strat, "--session", "A",
-             "--run-id", f"r_{strat}"])
+             "--run-id", f"r_{strat}_{tag}"])
 
     # ---- Task 4: ablation over the four memory configurations ----------
     for cfg in ["no_rag", "hybrid", "hybrid_sem", "hybrid_mem"]:
         reset_memory()
         reset_db()
         run(["scripts/run_session.py", "--config", cfg, "--session", "A",
-             "--run-id", f"r_{cfg}"])
+             "--run-id", f"r_{cfg}_{tag}"])
         run(["scripts/run_session.py", "--config", cfg, "--session", "B",
-             "--run-id", f"r_{cfg}"])
+             "--run-id", f"r_{cfg}_{tag}"])
         run(["scripts/run_probes.py", "--config", cfg, "--which", "probes",
-             "--run-id", f"r_{cfg}_probe"])
+             "--run-id", f"r_{cfg}_{tag}_probe"])
 
     # memory now holds the hybrid_mem state after Session B
     run(["scripts/run_probes.py", "--config", "hybrid_mem", "--which",
-         "surprise", "--run-id", "r_surprise"])
+         "surprise", "--run-id", f"r_surprise_{tag}"])
 
     # ---- evaluation ----------------------------------------------------
     run(["scripts/make_diagram.py"])
     run(["scripts/eval_retrieval.py"])
     run(["scripts/eval_nlu.py"], tee="results/nlu_eval.txt")
-    run(["scripts/quality_rubric.py"])
-    run(["scripts/memory_eval.py"], tee="results/memory_report.txt")
+    run(["scripts/quality_rubric.py", "--tag", tag])
+    run(["scripts/memory_eval.py", "--tag", tag])
     run(["scripts/analyze.py"], tee="results/analyze.txt")
     run(["scripts/error_analysis.py"], tee="results/error_analysis.txt")
     run(["scripts/cost.py"], tee="results/cost_report.txt")
