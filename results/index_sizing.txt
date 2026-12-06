@@ -1,0 +1,15 @@
+=== Task 5(b) estimate after one year ===
+knowledge-base chunks          : 76
+semantic records (25000 users)   : 200,000
+episodic records (25000 users)   : 150,000
+total vectors                  : 350,076
+flat float32 memory            : 1,075.4 MB
+HNSW (M=16) memory             : 1,121.6 MB
+
+=== latency on 100,000 vectors ===
+flat  : 220.96 ms/query
+HNSW  : 0.32 ms/query  (faiss available=True)
+HNSW recall@5 vs flat (kb_questions): 1.00
+
+Recommendation: HNSW (M=16, ef_search=64) for the full deployment;
+a flat index is fine for the 76-chunk demo corpus.

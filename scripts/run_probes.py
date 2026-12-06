@@ -20,6 +20,13 @@ from src.agent import RecallBot
 from src.judge import judge_probe
 from src.retrieval import KBSearcher
 
+# Model replies can contain characters (e.g. the rupee sign) that the Windows
+# cp1252 code page cannot encode when stdout is a pipe or a redirected file.
+try:
+    sys.stdout.reconfigure(errors="replace")
+except Exception:  # pragma: no cover - stdout may not support reconfigure
+    pass
+
 FIELDS = ["run_id", "config", "probe_id", "category", "expected", "answer",
           "correct", "judged_by"]
 

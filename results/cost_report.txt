@@ -1,0 +1,12 @@
+fixed prefix (system prompt + task steps): 1176 tokens
+minimum cacheable length                 : 1024 tokens
+prefix reaches minimum cacheable?         : YES
+
+price row: gpt-4o-mini  {'input': 0.15, 'output': 0.6, 'cache_read': 0.075}
+
+config        in/turn out/turn   monthly $    cached $
+------------------------------------------------------
+trim             1988       53      11,134       8,158
+hybrid_mem       1891       48      10,547       7,570
+
+(Uses 25,000 users x 45 turns x 30 days = 33,750,000 calls/month.)

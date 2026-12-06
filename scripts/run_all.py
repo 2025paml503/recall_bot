@@ -31,8 +31,22 @@ def run(args, tee=None):
     if not tee:
         subprocess.run([PY, "-u"] + args, check=True, cwd=str(ROOT), env=ENV)
         return
-    out = subprocess.run([PY, "-u"] + args, check=True, cwd=str(ROOT),
-                         capture_output=True, text=True, env=ENV)
+    # The captured output contains characters the Windows cp1252 code page
+    # cannot encode (probe replies contain the rupee sign), so force UTF-8 on
+    # the child's pipe and decode as UTF-8 here.  Without this the child dies
+    # with UnicodeEncodeError inside its final print(), long after it has
+    # already written its results file.
+    child_env = dict(ENV, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    try:
+        out = subprocess.run([PY, "-u"] + args, check=True, cwd=str(ROOT),
+                             capture_output=True, text=True, encoding="utf-8",
+                             errors="replace", env=child_env)
+    except subprocess.CalledProcessError as exc:
+        # keep the evidence so the failing step can be diagnosed
+        partial = (exc.stdout or "") + (exc.stderr or "")
+        (ROOT / tee).write_text(partial, encoding="utf-8")
+        print(partial[-2000:])
+        raise
     (ROOT / tee).write_text(out.stdout + out.stderr, encoding="utf-8")
     print(out.stdout[-2000:])
 

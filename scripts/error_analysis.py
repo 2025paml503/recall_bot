@@ -17,6 +17,14 @@ from common import ROOT, kb_index_dir, load_json  # noqa: F401
 from src import config
 from src.retrieval import KBSearcher
 
+# Windows consoles/pipes still default to cp1252, which cannot encode the rupee
+# sign that appears in probe replies; degrade unrepresentable characters
+# instead of dying inside print().
+try:
+    sys.stdout.reconfigure(errors="replace")
+except Exception:  # pragma: no cover - stdout may not support reconfigure
+    pass
+
 STAGE_HINTS = [
     ("F", "memory-write fault: the fact was never extracted, or a stale record "
           "was retrieved because the update did not supersede it"),
