@@ -70,7 +70,7 @@ for _d in (DATA_DIR, KB_DIR, SKILLS_DIR, DB_DIR, INDEX_DIR, MEMORY_DIR,
 # --------------------------------------------------------------------------- #
 # Retrieval / chunking defaults.
 # --------------------------------------------------------------------------- #
-CHUNK_SIZES = [128, 256]        # two chunk sizes for Task 3(a)/(b)
+CHUNK_SIZES = [128, 512]        # two chunk sizes for Task 3(a)/(b)
 CHUNK_OVERLAP_FRAC = 0.15       # 15% overlap (between 10% and 20%)
 RRF_K = 60                      # RRF constant used by the CS4 example
 DENSE_TOP_K = 5

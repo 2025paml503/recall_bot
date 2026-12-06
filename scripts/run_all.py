@@ -38,8 +38,8 @@ def run(args, tee=None):
 
 
 def reset_results():
-    for name in ["ablation.csv", "token_totals.csv",
-                 "hit_rate.csv"]:
+    for name in ["ablation.csv", "token_totals.csv", "hit_rate.csv",
+                 "probe_results.csv"]:
         p = ROOT / "results" / name
         if p.exists():
             p.unlink()
@@ -51,8 +51,10 @@ def main():
     tag = ap.parse_args().tag
     print(f"=== RUNNING ALL EXPERIMENTS (tag={tag}) ===")
     reset_results()
-    # if config.CALL_LOG.exists():
-    #     config.CALL_LOG.unlink()
+    # Start the canonical run with a fresh call log so that every number in the
+    # ablation / cost / report comes from this run only.
+    if config.CALL_LOG.exists():
+        config.CALL_LOG.unlink()
 
     # ---- Task 2: short-term memory strategies (Session A only) ---------
     for strat in ["full", "trim", "summary"]:
