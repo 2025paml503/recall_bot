@@ -84,6 +84,7 @@ def main():
     run(["scripts/memory_eval.py", "--tag", tag])
     run(["scripts/analyze.py"], tee="results/analyze.txt")
     run(["scripts/error_analysis.py"], tee="results/error_analysis.txt")
+    
     run(["scripts/cost.py"], tee="results/cost_report.txt")
     run(["scripts/index_sizing.py"], tee="results/index_sizing.txt")
     run(["scripts/make_report.py"], tee="results/report_build.txt")

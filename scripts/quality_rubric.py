@@ -13,15 +13,19 @@ import json
 import statistics
 import sys
 import argparse
-from src import logger
-ap = argparse.ArgumentParser()
-ap.add_argument("--tag", default="latest")
-args = ap.parse_args()
-logger.set_run("r_judge_"+ ap.parse_args().tag)
+
+
 
 from common import ROOT  # noqa: F401
 
 from src.judge import judge_quality
+
+from src import logger
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--tag", default="latest")
+args = ap.parse_args()
+logger.set_run("r_judge_"+ ap.parse_args().tag)
 
 CONFIGS = ["no_rag", "hybrid", "hybrid_sem", "hybrid_mem"]
 N = 15

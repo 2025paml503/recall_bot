@@ -10,20 +10,20 @@ from __future__ import annotations
 import json
 import sys
 
+from common import ROOT, kb_index_dir, load_json  # noqa: F401
+
 import argparse
 from src import logger
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", default="latest")
 args = ap.parse_args()
-logger.set_run("r_judge_"+ ap.parse_args().tag)
-
-from common import ROOT, kb_index_dir, load_json  # noqa: F401
+logger.set_run("r_memval_"+ ap.parse_args().tag)
 
 from src import config
-from src.agent import RecallBot
+# from src.agent import RecallBot
 from src.embed import embed_one
 from src.episodic_memory import EpisodicMemory
-from src.retrieval import KBSearcher
+# from src.retrieval import KBSearcher
 from src.semantic_memory import SemanticMemory
 
 OUT = ROOT / "results" / "memory_report.txt"
@@ -89,24 +89,45 @@ def main():
         lines.append(f"  {r['text'][:100]}")
 
     # ---- context-assembly table (3e) ----------------------------------
-    searcher = KBSearcher.from_store(kb_index_dir(config.CHUNK_SIZES[0]),
-                                     f"kb_{config.CHUNK_SIZES[0]}")
-    bot = RecallBot(config_name="hybrid_mem", history_strategy="trim",
-                    chunk_size=config.CHUNK_SIZES[0], user="U1", searcher=searcher)
-    bot.turn_index = 30
-    bot.state.session = "B"
-    bot.respond("What is the refund window for a 2026 cancellation?", session="B")
-    tbl = bot.prompt_tables.get(bot.turn_index)
-    lines.append("\n=== Task 3(e) context-assembly table (Session B turn) ===")
-    if tbl:
+    # searcher = KBSearcher.from_store(kb_index_dir(config.CHUNK_SIZES[0]),
+    #                                  f"kb_{config.CHUNK_SIZES[0]}")
+    # bot = RecallBot(config_name="hybrid_mem", history_strategy="trim",
+    #                 chunk_size=config.CHUNK_SIZES[0], user="U1", searcher=searcher)
+    # bot.turn_index = 30
+    # bot.state.session = "B"
+    # bot.respond("What is the refund window for a 2026 cancellation?", session="B")
+    # tbl = bot.prompt_tables.get(bot.turn_index)
+    # lines.append("\n=== Task 3(e) context-assembly table (Session B turn) ===")
+    # if tbl:
+    #     lines.append(f"{'part':<32}{'tokens':>8}  {'memory type':<20}home")
+    #     for row in tbl["table"]:
+    #         lines.append(f"{row['part']:<32}{row['tokens']:>8}  "
+    #                      f"{row['memory_type']:<20}{row['home']}")
+    #     lines.append(f"{'TOTAL (capped)':<32}{tbl['total']:>8} / window {tbl['window']}")
+    #     for row in tbl["table"]:
+    #         if row["citations"]:
+    #             lines.append(f"  cites [{row['part']}]: {row['citations']}")
+
+    # ---- context-assembly table (3e): a REAL session B turn, read from disk ---
+    TURN = 31       
+    path = ROOT / "results" / "session_hybrid_mem_trim_B.jsonl"
+    recs = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines()
+            if l.strip()]
+    rec = next(r for r in recs if r["turn"] == TURN))
+    tbl = rec.get("context")
+    lines.append(f"\n=== Task 3(e) context-assembly table (Session B turn) {TURN} ===")
+    lines.append(f"user turn : {rec['text']}")
+    if tbl: 
         lines.append(f"{'part':<32}{'tokens':>8}  {'memory type':<20}home")
         for row in tbl["table"]:
             lines.append(f"{row['part']:<32}{row['tokens']:>8}  "
-                         f"{row['memory_type']:<20}{row['home']}")
-        lines.append(f"{'TOTAL (capped)':<32}{tbl['total']:>8} / window {tbl['window']}")
+                         f"{row['memory_type']:<20}{row['home']}")      
+        total = sum(row["tokens"] for row in tbl["table"])
+        lines.append(f"{'TOTAL (capped)':<32}{total:>8} / window {tbl['window']}")
         for row in tbl["table"]:
             if row["citations"]:
                 lines.append(f"  cites [{row['part']}]: {row['citations']}")
+    lines.append(f"bot reply : {rec['reply']}")
 
     text = "\n".join(lines)
     OUT.write_text(text, encoding="utf-8")

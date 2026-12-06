@@ -86,7 +86,7 @@ class ContextAssembler:
 
         messages = self._to_messages(parts)
         total = sum(p.tokens for p in parts)
-        total = min(total, self.window - self.reply_headroom)
+        # total = min(total, self.window - self.reply_headroom)
         return Assembled(parts, messages, total, self.window)
 
     # ------------------------------------------------------------------ #

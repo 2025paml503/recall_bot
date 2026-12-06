@@ -53,9 +53,12 @@ def main():
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         for t in turns:
+            bot.turn_index = t["turn"] - 1
             reply = bot.respond(t["text"], session=args.session)
             f.write(json.dumps({"turn": t["turn"], "text": t["text"],
-                                "reply": reply}, ensure_ascii=False) + "\n")
+                                "reply": reply,
+                                "context": bot.prompt_tables.get(bot.turn_index)
+                                }, ensure_ascii=False) + "\n")
             print(f"[{args.session} t{t['turn']}] {t['text']}\n   -> {reply}\n")
 
     if args.session == "A":
