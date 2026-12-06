@@ -17,7 +17,7 @@ from src import logger
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", default="latest")
 args = ap.parse_args()
-logger.set_run("r_memval_"+ ap.parse_args().tag)
+logger.set_run("r_memeval_"+ ap.parse_args().tag)
 
 from src import config
 # from src.agent import RecallBot
@@ -113,7 +113,7 @@ def main():
     path = ROOT / "results" / "session_hybrid_mem_trim_B.jsonl"
     recs = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines()
             if l.strip()]
-    rec = next(r for r in recs if r["turn"] == TURN))
+    rec = next(r for r in recs if r["turn"] == TURN)
     tbl = rec.get("context")
     lines.append(f"\n=== Task 3(e) context-assembly table (Session B turn) {TURN} ===")
     lines.append(f"user turn : {rec['text']}")
@@ -123,7 +123,7 @@ def main():
             lines.append(f"{row['part']:<32}{row['tokens']:>8}  "
                          f"{row['memory_type']:<20}{row['home']}")      
         total = sum(row["tokens"] for row in tbl["table"])
-        lines.append(f"{'TOTAL (capped)':<32}{total:>8} / window {tbl['window']}")
+        lines.append(f"{'TOTAL':<32}{total:>8} / window {tbl['window']}")
         for row in tbl["table"]:
             if row["citations"]:
                 lines.append(f"  cites [{row['part']}]: {row['citations']}")
