@@ -1,0 +1,28 @@
+gold          pred          ok
+----------------------------------
+greet         greet         Y  hello there
+greet         greet         Y  good morning doctor
+book          book          Y  I want to book an appointment
+book          book          Y  can you schedule me a slot for tomorrow
+book          book          Y  book me with DR-102 on SLOT-AM
+reschedule    book          N  I need to reschedule my appointment to M
+cancel        cancel        Y  please cancel my booking
+confirm       confirm       Y  yes please confirm
+confirm       confirm       Y  go ahead
+deny          deny          Y  no, not now
+ask_kb        ask_kb        Y  what is the fee for a general consultati
+ask_kb        ask_kb        Y  how much does LAB-HBA1C cost?
+ask_kb        ask_kb        Y  what is the refund policy?
+ask_kb        ask_kb        Y  do you accept INS-GOLD?
+ask_kb        ask_kb        Y  where is the clinic?
+provide       provide       Y  my name is Ravi Kumar
+provide       provide       Y  I am allergic to penicillin
+provide       provide       Y  I live in Chennai
+forget        forget        Y  please forget my old phone number
+forget        forget        Y  delete the city from my profile
+thanks        thanks        Y  thanks a lot
+goodbye       goodbye       Y  that's all, bye
+smalltalk     ask_kb        N  how are you today?
+out_of_scope  out_of_scope  Y  should I take paracetamol for this pain?
+----------------------------------
+intent accuracy: 22/24 = 91.7%

@@ -1,0 +1,27 @@
+{"user": "U1", "key": "name", "value": "Deepak Garg", "source_turn": 2, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "city", "value": "Pune", "source_turn": 2, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "allergy", "value": "penicillin", "source_turn": 3, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "preferred_time", "value": "SMS", "source_turn": 5, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "preferred_time", "value": "morning", "source_turn": 6, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "insurance", "value": "INS-GOLD", "source_turn": 7, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "doctor", "value": "Dr. Mehta", "source_turn": 8, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "preferred_doctor", "value": "general medicine", "source_turn": 8, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "consultation_fee", "value": "500", "source_turn": 9, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "preferred_time", "value": "available", "source_turn": 10, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "doctor", "value": "Dr. Mehta", "source_turn": 11, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "test", "value": "HbA1c", "source_turn": 14, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "lab_hba1c_cost", "value": "null", "source_turn": 15, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "preferred_time", "value": "evening", "source_turn": 16, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "insurance", "value": "INS-SILVER", "source_turn": 17, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "wait_time", "value": "45 minutes", "source_turn": 21, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "teleconsultation", "value": "true", "source_turn": 22, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "doctor", "value": "TC-30 Doctor", "source_turn": 23, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "city", "value": "Pune", "source_turn": 2, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "insurance", "value": "None", "source_turn": 3, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "refund_window", "value": "2026-01-01", "source_turn": 6, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "fee_dr_105", "value": "1000", "source_turn": 7, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "price", "value": "1234", "source_turn": 13, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "insurance", "value": "INS-GOLD", "source_turn": 14, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "vac_flu", "value": "covered", "source_turn": 14, "date": "2026-12-06", "status": "active"}
+{"user": "U1", "key": "name", "value": "John Doe", "source_turn": 15, "date": "2026-12-06", "status": "superseded"}
+{"user": "U1", "key": "name", "value": "user", "source_turn": 20, "date": "2026-12-06", "status": "active"}
