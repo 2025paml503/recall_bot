@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXCLUDE_DIRS = {".git", ".cache", "__pycache__", ".pytest_cache", ".vscode"}
+EXCLUDE_DIRS = {".git", ".cache", "__pycache__", ".pytest_cache", ".vscode", "memory/_snapshot/", "_snapshot"}
 EXCLUDE_FILES = {".DS_Store"}
 
 

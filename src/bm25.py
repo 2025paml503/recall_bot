@@ -15,7 +15,7 @@ import math
 import re
 from collections import Counter
 
-_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_TOKEN_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 def tokenize(text: str) -> list[str]:
