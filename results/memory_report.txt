@@ -1,0 +1,69 @@
+=== Task 3(c) semantic memory ===
+planted facts : 8
+stored active : 16 records
+precision     : 0.19
+recall        : 0.38
+records:
+  [superseded] name = Deepak Garg (turn 2)
+  [superseded] city = Pune (turn 2)
+  [    active] allergy = penicillin (turn 3)
+  [superseded] preferred_time = SMS (turn 5)
+  [superseded] preferred_time = morning (turn 6)
+  [superseded] insurance = INS-GOLD (turn 7)
+  [superseded] doctor = Dr. Mehta (turn 8)
+  [    active] preferred_doctor = general medicine (turn 8)
+  [    active] consultation_fee = 500 (turn 9)
+  [superseded] preferred_time = available (turn 10)
+  [superseded] doctor = Dr. Mehta (turn 11)
+  [    active] test = HbA1c (turn 14)
+  [    active] lab_hba1c_cost = null (turn 15)
+  [    active] preferred_time = evening (turn 16)
+  [superseded] insurance = INS-SILVER (turn 17)
+  [    active] wait_time = 45 minutes (turn 21)
+  [    active] teleconsultation = true (turn 22)
+  [    active] doctor = TC-30 Doctor (turn 23)
+  [    active] city = Pune (turn 27)
+  [superseded] insurance = None (turn 28)
+  [    active] refund_window = 2026-01-01 (turn 31)
+  [    active] fee_dr_105 = 1000 (turn 32)
+  [    active] price = 1234 (turn 38)
+  [    active] insurance = INS-GOLD (turn 39)
+  [    active] vac_flu = covered (turn 39)
+  [superseded] name = John Doe (turn 40)
+  [    active] name = user (turn 45)
+superseded (update evidence): [('name', 'Deepak Garg'), ('city', 'Pune'), ('preferred_time', 'SMS'), ('preferred_time', 'morning'), ('insurance', 'INS-GOLD'), ('doctor', 'Dr. Mehta'), ('preferred_time', 'available'), ('doctor', 'Dr. Mehta'), ('insurance', 'INS-SILVER'), ('insurance', 'None'), ('name', 'John Doe')]
+forgotten key 'phone' absent from store: True
+
+=== Task 3(d) episodic memory ===
+weights kept       : {'recency': 0.3, 'importance': 0.4, 'relevance': 0.3}
+alternative weights: {'recency': 0.5, 'importance': 0.2, 'relevance': 0.3}
+kept weighting top-3   :
+  0.794 {'recency': 0.9966352821281955, 'importance': 0.8, 'relevance': 0.5830089449882507} :: Patient turn: What did I book last time?
+  0.751 {'recency': 0.9956555931997901, 'importance': 0.8, 'relevance': 0.43993157148361206} :: Patient turn: I want to book an appointment.
+  0.749 {'recency': 0.9961831815308614, 'importance': 0.8, 'relevance': 0.4329872727394104} :: Patient turn: What is the refund policy if I cancel?
+alternative weighting top-3:
+  0.833 {'recency': 0.9966289629599158, 'importance': 0.8, 'relevance': 0.5830089449882507} :: Patient turn: What did I book last time?
+  0.790 {'recency': 0.9956492802432303, 'importance': 0.8, 'relevance': 0.43993157148361206} :: Patient turn: I want to book an appointment.
+  0.788 {'recency': 0.9961768652291265, 'importance': 0.8, 'relevance': 0.4329872727394104} :: Patient turn: What is the refund policy if I cancel?
+reflections in stream: 0
+
+=== Task 3(e) context-assembly table (Session B turn) 31 ===
+user turn : What is the refund window for a 2026 cancellation?
+part                              tokens  memory type         home
+system + instructions                731  procedural          external
+task step list                       445  procedural          external
+tools                                 31  procedural          external
+current task / dialogue state         15  short-term          model-native
+long-term memory: semantic            18  semantic            external
+long-term memory: episodic            36  episodic            external
+conversation history                 190  short-term          model-native
+retrieved knowledge                  358  semantic (domain)   external
+current user turn                     12  short-term          model-native
+TOTAL                               1836 / window 8192
+  cites [long-term memory: semantic]: ['insurance', 'preferred_time', 'city']
+  cites [long-term memory: episodic]: ['ep19', 'ep30']
+  cites [retrieved knowledge]: ['KB-REF-2026#0', 'KB-REF-2026#4', 'KB-REF-2026#1']
+bot reply : The refund window for a 2026 cancellation is 5 working days.
+
+Sources:
+[KB-REF-2026#4]

@@ -1,9 +1,9 @@
-{"user": "U1", "ts": "2026-12-06T07:15:34.891238+05:30", "text": "Patient turn: My preferred doctor is Dr. Mehta for general medicine.", "importance": 8, "kind": "episode", "turn": 8, "session": "A"}
-{"user": "U1", "ts": "2026-12-06T07:16:04.912405+05:30", "text": "Patient turn: I want to book an appointment.", "importance": 8, "kind": "episode", "turn": 10, "session": "A"}
-{"user": "U1", "ts": "2026-12-06T07:16:14.875034+05:30", "text": "Patient turn: With Dr. Mehta, this Saturday morning.", "importance": 2, "kind": "episode", "turn": 11, "session": "A"}
-{"user": "U1", "ts": "2026-12-06T07:19:21.238779+05:30", "text": "Patient turn: What is the refund policy if I cancel?", "importance": 8, "kind": "episode", "turn": 19, "session": "A"}
-{"user": "U1", "ts": "2026-12-06T07:20:16.579385+05:30", "text": "Patient turn: Last time I waited 45 minutes, which was a problem.", "importance": 8, "kind": "episode", "turn": 21, "session": "A"}
-{"user": "U1", "ts": "2026-12-06T07:20:45.453014+05:30", "text": "Patient turn: I have decided to switch to teleconsultation.", "importance": 8, "kind": "episode", "turn": 22, "session": "A"}
-{"user": "U1", "ts": "2026-12-06T07:20:49.093664+05:30", "text": "Patient turn: How do I book a TC-30 slot?", "importance": 8, "kind": "episode", "turn": 23, "session": "A"}
-{"user": "U1", "ts": "2026-12-06T07:22:06.965346+05:30", "text": "Patient turn: What did I book last time?", "importance": 8, "kind": "episode", "turn": 5, "session": "B"}
-{"user": "U1", "ts": "2026-12-06T07:23:50.183629+05:30", "text": "Patient turn: I want to book a teleconsultation TC-30.", "importance": 8, "kind": "episode", "turn": 10, "session": "B"}
+{"user": "U1", "ts": "2026-12-06T16:39:58.161479+05:30", "text": "Patient turn: My preferred doctor is Dr. Mehta for general medicine.", "importance": 8, "kind": "episode", "turn": 8, "session": "A"}
+{"user": "U1", "ts": "2026-12-06T16:40:29.212512+05:30", "text": "Patient turn: I want to book an appointment.", "importance": 8, "kind": "episode", "turn": 10, "session": "A"}
+{"user": "U1", "ts": "2026-12-06T16:40:39.281221+05:30", "text": "Patient turn: With Dr. Mehta, this Saturday morning.", "importance": 2, "kind": "episode", "turn": 11, "session": "A"}
+{"user": "U1", "ts": "2026-12-06T16:43:38.967382+05:30", "text": "Patient turn: What is the refund policy if I cancel?", "importance": 8, "kind": "episode", "turn": 19, "session": "A"}
+{"user": "U1", "ts": "2026-12-06T16:44:32.932807+05:30", "text": "Patient turn: Last time I waited 45 minutes, which was a problem.", "importance": 8, "kind": "episode", "turn": 21, "session": "A"}
+{"user": "U1", "ts": "2026-12-06T16:45:03.000212+05:30", "text": "Patient turn: I have decided to switch to teleconsultation.", "importance": 8, "kind": "episode", "turn": 22, "session": "A"}
+{"user": "U1", "ts": "2026-12-06T16:45:06.620839+05:30", "text": "Patient turn: How do I book a TC-30 slot?", "importance": 8, "kind": "episode", "turn": 23, "session": "A"}
+{"user": "U1", "ts": "2026-12-06T16:46:21.492044+05:30", "text": "Patient turn: What did I book last time?", "importance": 8, "kind": "episode", "turn": 30, "session": "B"}
+{"user": "U1", "ts": "2026-12-06T16:48:01.065559+05:30", "text": "Patient turn: I want to book a teleconsultation TC-30.", "importance": 8, "kind": "episode", "turn": 35, "session": "B"}

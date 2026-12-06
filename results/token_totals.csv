@@ -1,0 +1,4 @@
+strategy,total_input,total_output,summary_tokens,grand_total
+full,42946,953,0,43899
+trim,35789,950,0,36739
+summary,33826,978,1693,34804
